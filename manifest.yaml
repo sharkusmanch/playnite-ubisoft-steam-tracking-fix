@@ -7,5 +7,4 @@ Packages:
     Changelog:
       - Detect Steam-library games that hand off to Ubisoft Connect
       - Replace the Steam plugin play action with folder tracking and an initial tracking delay
-      - Apply automatically on startup, after a library update, and when a game is installed
       - Revert action to restore the Steam plugin play action
