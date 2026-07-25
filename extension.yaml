@@ -1,0 +1,11 @@
+Id: UbisoftSteamTrackingFix_8f4c2b1a-9d3e-4f7a-b6c5-1e2d3f4a5b6c
+Name: Ubisoft-on-Steam Tracking Fix
+Author: sharkusmanch
+Version: 1.0.0
+Module: UbisoftSteamTrackingFix.dll
+Icon: icon.png
+Type: GenericPlugin
+Description: Repairs play time tracking for Steam-library games that hand off to Ubisoft Connect.
+Links:
+  - Name: GitHub
+    Url: https://github.com/sharkusmanch/playnite-ubisoft-steam-tracking-fix
