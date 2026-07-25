@@ -50,12 +50,9 @@ namespace UbisoftSteamTrackingFix.Services
 
             foreach (var directory in EnumerateDirectories(installDirectory, LoaderSearchDepth))
             {
-                foreach (var file in EnumerateFiles(directory))
+                if (ContainsLoaderLibrary(directory))
                 {
-                    if (IsLoaderLibrary(Path.GetFileName(file)))
-                    {
-                        return true;
-                    }
+                    return true;
                 }
             }
 
@@ -111,17 +108,26 @@ namespace UbisoftSteamTrackingFix.Services
             }
         }
 
-        private static List<string> EnumerateFiles(string directory)
+        // Streamed rather than materialized: game folders can hold tens of thousands of files,
+        // and the first loader match ends the scan.
+        private static bool ContainsLoaderLibrary(string directory)
         {
             try
             {
-                return new List<string>(Directory.EnumerateFiles(directory));
+                foreach (var file in Directory.EnumerateFiles(directory))
+                {
+                    if (IsLoaderLibrary(Path.GetFileName(file)))
+                    {
+                        return true;
+                    }
+                }
             }
             catch (Exception e)
             {
                 logger.Warn(e, $"Failed to enumerate files in {directory}.");
-                return new List<string>();
             }
+
+            return false;
         }
     }
 }

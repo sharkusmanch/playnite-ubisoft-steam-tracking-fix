@@ -22,13 +22,16 @@ tasks:
     deps:
     - build
     cmds:
-    - powershell cp -Recurse -Force bin/Release/net462/ .\dist\raw\
+    # Quoted and forward-slashed: Task runs commands through a POSIX shell, which eats
+    # backslashes - '.\dist\raw\' collapses to a stray '.distraw' directory.
+    - powershell cp -Recurse -Force bin/Release/net462/ './dist/raw/'
     - ~/AppData/Local/Playnite/Toolbox.exe pack bin/Release/net462/ dist
 
   clean:
     cmds:
     - powershell -command "Remove-Item -Force -Recurse .\dist -ErrorAction Ignore" || true
     - powershell -command "Remove-Item -Force -Recurse .\bin\ -ErrorAction Ignore" || true
+    - powershell -command "Remove-Item -Force -Recurse .\obj\ -ErrorAction Ignore" || true
 
   install:
     cmds:

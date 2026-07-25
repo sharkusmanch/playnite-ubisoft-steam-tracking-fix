@@ -43,7 +43,7 @@ A Steam game is treated as a Ubisoft Connect title when its install folder conta
 - `UbisoftConnectInstaller.exe`, `UplayInstaller.exe`, `UbisoftGameLauncherInstaller.exe`
 - `uplay_r1_loader*.dll` or `upc_r2_loader*.dll` (searched up to two levels deep)
 
-Uninstalled games are skipped and listed in the result dialog -- there is no install folder to inspect, and guessing from publisher metadata would put a 30 s delay on Ubisoft-published Steam games that do not use Connect.
+Uninstalled games are skipped and reported as a count -- there is no install folder to inspect, and guessing from publisher metadata would put a 30 s delay on Ubisoft-published Steam games that do not use Connect. They are checked automatically once installed, so nothing is lost by skipping them.
 
 ## Installation
 
@@ -51,10 +51,22 @@ Download the latest `.pext` from [Releases](https://github.com/sharkusmanch/play
 
 ## Usage
 
-Main menu > **Extensions** > **Ubisoft-on-Steam Tracking Fix**:
+It applies itself. A sweep runs on Playnite startup, after every library update, and when a
+game finishes installing, so a newly installed Ubisoft title is patched without anyone
+touching a menu. Sweeps are silent and write to `extensions.log`:
 
-- **Apply folder tracking to Ubisoft games in Steam library** -- scans and rewrites play actions, then reports what changed. Re-running is safe; it strips its own previous action before re-adding, so no duplicates. Run it again after installing a new Ubisoft title.
-- **Revert (restore Steam plugin play actions)** -- removes the action and re-ticks **Include library integration play actions**.
+```
+Sweep (startup): patched 0, already applied 3, 12 not Ubisoft, 1847 not installed.
+```
+
+Repeat sweeps cost no database writes -- a game is rewritten only when its action is missing
+or has drifted (a moved Steam install changes the resolved `steam.exe` path, and the sweep
+repairs it).
+
+Main menu > **Extensions** > **Ubisoft-on-Steam Tracking Fix** for manual control:
+
+- **Apply folder tracking to Ubisoft games in Steam library** -- runs a sweep now and reports what changed.
+- **Revert (restore Steam plugin play actions)** -- removes the action and re-ticks **Include library integration play actions**. Reverting also disables automatic re-applying, so it sticks; running Apply or restarting Playnite turns automatic sweeps back on.
 
 ## Caveats
 
