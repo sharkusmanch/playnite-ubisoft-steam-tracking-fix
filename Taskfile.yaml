@@ -51,7 +51,10 @@ tasks:
     - |
       addon_id=$(yq '.AddonId' manifest.yaml)
       addon_name="${addon_id%%_*}"
-      repo_url=$(git remote get-url origin | sed 's|git@github.com:|https://github.com/|' | sed 's|\.git$||')
+      # Parameter expansion rather than sed: Task's shell has no sed on a stock Windows box.
+      repo_url=$(git remote get-url origin)
+      repo_url=${repo_url/git@github.com:/https:\/\/github.com\/}
+      repo_url=${repo_url%.git}
       required_api=$(yq '.Packages[0].RequiredApiVersion' manifest.yaml)
       package_url="${repo_url}/releases/download/v{{.VERSION}}/${addon_name}_v{{.VERSION}}.pext"
       release_date=$(date +%Y-%m-%d)

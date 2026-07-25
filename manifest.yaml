@@ -1,5 +1,15 @@
 AddonId: UbisoftSteamTrackingFix_8f4c2b1a-9d3e-4f7a-b6c5-1e2d3f4a5b6c
 Packages:
+  - Version: 1.1.0
+    RequiredApiVersion: 6.11.0
+    ReleaseDate: 2026-07-25
+    PackageUrl: https://github.com/sharkusmanch/playnite-ubisoft-steam-tracking-fix/releases/download/v1.1.0/UbisoftSteamTrackingFix_v1.1.0.pext
+    Changelog:
+      - Apply automatically on startup, after every library update, and when a game finishes installing
+      - Skip the install-folder scan for games that are already patched, so repeat sweeps cost nothing
+      - Coalesce overlapping sweeps instead of dropping the later one
+      - Revert now also disables automatic re-applying, so it is not immediately undone
+      - Normalize the resolved steam.exe path so a registry source change cannot rewrite the library
   - Version: 1.0.0
     RequiredApiVersion: 6.11.0
     ReleaseDate: 2026-07-25
